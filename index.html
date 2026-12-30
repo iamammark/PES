@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PES | Process Execution System</title>
+
+    <meta name="description"
+        content="PES — A Configurable Process Management, Execution and Verification System. An academic software engineering project by Muhammad Ammar Khan.">
+
+    <meta name="author" content="Muhammad Ammar Khan">
+    <meta name="theme-color" content="#28658C">
+
+    <!-- Open Sans Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <style>
+             :root {
+            --primary: #28658C;
+            --azure: #008FD3;
+            --cyan: #56D5F5;
+            --gold: #F0AB00;
+            --heading: #34566D;
+            --text: #526F83;
+            --muted: #607D90;
+            --hero: #EAF5FC;
+            --academic: #F4F6F7;
+            --white: #FFFFFF;
+            --footer-text: #D5E8F3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            font-family: "Open Sans", Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: var(--azure);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 5px;
+        }
+
+        img,
+        svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 500;
+            line-height: 1.3;
+            color: var(--heading);
+        }
+
+        ::selection {
+            background: #CDEBFC;
+            color: var(--primary);
+        }
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .header {
+            width: 100%;
+            height: 65px;
+            background: var(--primary);
+        }
+
+        .header-inner {
+            width: 100%;
+            height: 100%;
+            padding: 0 42px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            color: var(--white);
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            line-height: 1.05;
+        }
+
+        .brand:hover {
+            color: var(--white);
+        }
+
+        .brand::after {
+            content: "";
+            width: 52px;
+            height: 3px;
+            margin-top: 5px;
+            background: var(--cyan);
+        }
+
+        .navigation a {
+            position: relative;
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 0;
+        }
+
+        .navigation a::after {
+            content: "";
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--cyan);
+            transition: width 0.2s ease;
+        }
+
+        .navigation a:hover::after {
+            width: 100%;
+        }
+
+        /* =========================================
+           HERO SECTION
+        ========================================= */
+
+        .hero {
+            position: relative;
+            width: 100%;
+            padding: 54px 24px 26px;
+            overflow: hidden;
+            text-align: center;
+
+            background:
+                radial-gradient(ellipse at 50% 65%,
+                    #FFFFFF 0%,
+                    rgba(255, 255, 255, 0.45) 38%,
+                    transparent 72%),
+                linear-gradient(125deg,
+                    #F8FCFF 0%,
+                    #EAF5FC 50%,
+                    #D9EDF9 100%);
+
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 4vw, 48px);
+            font-weight: 500;
+            letter-spacing: -1.3px;
+            color: #245775;
+            margin-bottom: 14px;
+        }
+
+        .hero-subtitle {
+            max-width: 850px;
+            margin: 0 auto;
+            font-size: clamp(14px, 1.5vw, 18px);
+            font-weight: 400;
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .device-preview {
+            width: 100%;
+            max-width: 1000px;
+            margin: 34px auto 0;
+        }
+
+        .device-stage {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: 180px;
+        }
+
+        .device-preview svg {
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        /* Frosted-glass launch overlay */
+        .launch-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.30);
+            -webkit-backdrop-filter: blur(9px);
+            backdrop-filter: blur(9px);
+            box-shadow: 0 12px 35px rgba(40, 101, 140, 0.10);
+        }
+
+        .launch-overlay h2 {
+            font-size: clamp(26px, 4vw, 44px);
+            font-weight: 600;
+            letter-spacing: -0.7px;
+            color: #245775;
+        }
+
+        .early-demo-button {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 2px;
+            justify-content: center;
+            align-items: center;
+            min-height: 46px;
+            padding: 12px 26px;
+            border-radius: 9px;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.4;
+            box-shadow: 0 5px 16px rgba(40, 101, 140, 0.20);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .early-demo-button:hover {
+            background: #1D506F;
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .launch-audience {
+            color: inherit;
+            font-size: 12px;
+            font-weight: 400;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        /* Fallback for browsers without backdrop-filter support. */
+        @supports not ((backdrop-filter: blur(9px)) or (-webkit-backdrop-filter: blur(9px))) {
+            .device-stage > svg {
+                filter: blur(9px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .launch-overlay {
+                gap: 12px;
+                padding: 16px;
+                border-radius: 16px;
+            }
+
+            .early-demo-button {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+
+            .launch-audience {
+                font-size: 11px;
+            }
+        }
+
+        /* =========================================
+           APPLICATIONS SECTION
+        ========================================= */
+
+        .applications {
+            width: 100%;
+            background: var(--white);
+            padding: 45px 24px 48px;
+        }
+
+        .applications-inner {
+            max-width: 1050px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 60px;
+        }
+
+        .application {
+            text-align: center;
+        }
+
+        .application-icon {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 15px;
+            color: var(--gold);
+        }
+
+        .application-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .application h2 {
+            font-size: 25px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .application-type {
+            font-size: 16px;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .application-description {
+            max-width: 340px;
+            margin: 0 auto;
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        /* =========================================
+           ACADEMIC INFORMATION
+        ========================================= */
+
+        .academic {
+            width: 100%;
+            background: var(--academic);
+            padding: 48px 24px 50px;
+            text-align: center;
+        }
+
+        .academic-inner {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .university-logo {
+            width: 240px;
+            height: auto;
+            margin: 0 auto 22px;
+        }
+
+        .academic h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .academic-program {
+            font-size: 15px;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .student-information {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .student-information p {
+            font-size: 16px;
+            color: var(--heading);
+            overflow-wrap: anywhere;
+        }
+
+        .student-information strong {
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .student-information em {
+            font-weight: 400;
+        }
+
+        /* =========================================
+           CONTACT SECTION
+        ========================================= */
+
+        .contact {
+            width: 100%;
+            background: var(--white);
+            padding: 48px 24px 52px;
+            text-align: center;
+            scroll-margin-top: 20px;
+        }
+
+        .contact h2 {
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .contact-subtitle {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            font-size: 16px;
+            color: var(--azure);
+            overflow-wrap: anywhere;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .contact-link svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .footer {
+            width: 100%;
+            background: var(--primary);
+            border-top: 3px solid var(--cyan);
+            color: var(--white);
+            padding: 30px 42px 25px;
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            padding-bottom: 24px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .footer-brand .brand {
+            font-size: 30px;
+        }
+
+        .footer-brand-description {
+            color: var(--footer-text);
+            font-size: 12px;
+            margin-top: 9px;
+        }
+
+        .footer-academic {
+            text-align: right;
+        }
+
+        .footer-academic-title {
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .footer-university {
+            font-size: 12px;
+            color: var(--footer-text);
+        }
+
+        .footer-divider {
+            height: 1px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.22);
+            margin-bottom: 19px;
+        }
+
+        .copyright {
+            color: var(--white);
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .legal-notice {
+            max-width: 1150px;
+            color: var(--footer-text);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (min-width: 1600px) {
+            .hero {
+                padding-top: 65px;
+            }
+
+            .device-preview {
+                max-width: 1150px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                height: 60px;
+            }
+
+            .header-inner {
+                padding: 0 24px;
+            }
+
+            .brand {
+                font-size: 29px;
+            }
+
+            .hero {
+                padding: 40px 18px 20px;
+            }
+
+            .hero h1 {
+                letter-spacing: -0.7px;
+            }
+
+            .device-preview {
+                margin-top: 25px;
+            }
+
+            .applications {
+                padding: 35px 20px;
+            }
+
+            .applications-inner {
+                gap: 24px;
+            }
+
+            .application-icon {
+                width: 60px;
+                height: 60px;
+            }
+
+            .application h2 {
+                font-size: 21px;
+            }
+
+            .application-type {
+                font-size: 14px;
+            }
+
+            .application-description {
+                font-size: 13px;
+            }
+
+            .academic,
+            .contact {
+                padding: 38px 20px;
+            }
+
+            .footer {
+                padding: 25px 24px;
+            }
+
+            .footer-top {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-inner {
+                padding: 0 20px;
+            }
+
+            .hero {
+                padding-top: 35px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .hero-subtitle {
+                font-size: 13px;
+            }
+
+            .applications-inner {
+                gap: 18px;
+            }
+
+            .application h2 {
+                font-size: 18px;
+            }
+
+            .application-icon {
+                width: 52px;
+                height: 52px;
+            }
+
+            .application-type {
+                font-size: 12px;
+            }
+
+            .application-description {
+                font-size: 12px;
+            }
+
+            .university-logo {
+                width: 205px;
+            }
+
+            .academic h2,
+            .contact h2 {
+                font-size: 24px;
+            }
+
+            .academic-program {
+                font-size: 13px;
+            }
+
+            .student-information p {
+                font-size: 13px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .footer-academic {
+                text-align: left;
+            }
+
+            .copyright {
+                font-size: 11px;
+            }
+
+            .legal-notice {
+                font-size: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body id="home">
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="header">
+        <div class="header-inner">
+
+            <a href="#home" class="brand" aria-label="PES Home">
+                PES
+            </a>
+
+            <nav class="navigation" aria-label="Main navigation">
+                <a href="#contact">Contact</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- =====================================
+             HERO SECTION
+        ====================================== -->
+
+        <section class="hero" aria-labelledby="main-heading">
+
+            <div class="hero-content">
+
+                <h1 id="main-heading">
+                    Process Execution System
+                </h1>
+
+                <p class="hero-subtitle">
+                    A Configurable Process Management,
+                    Execution &amp; Verification System
+                </p>
+
+                <!-- Scalable Device Illustrations -->
+
+                <figure class="device-preview">
+
+                    <div class="device-stage">
+
+                    <svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img"
+                        aria-labelledby="device-title device-description">
+
+                        <title id="device-title">
+                            PES Web and Mobile Applications
+                        </title>
+
+                        <desc id="device-description">
+                            Illustrative Process Owner web portal displayed
+                            on a silver desktop monitor, alongside the
+                            Step Owner mobile application.
+                        </desc>
+
+                        <defs>
+
+                            <!-- Metallic Hardware -->
+
+                            <linearGradient id="silver" x1="0%" y1="0%" x2="100%" y2="100%">
+
+                                <stop offset="0%" stop-color="#FFFFFF" />
+                                <stop offset="35%" stop-color="#E4EBEF" />
+                                <stop offset="70%" stop-color="#B5C6D2" />
+                                <stop offset="100%" stop-color="#DCE5EB" />
+
+                            </linearGradient>
+
+                            <!-- Glossy Application Header -->
+
+                            <linearGradient id="portalbar" x1="0%" y1="0%" x2="0%" y2="100%">
+
+                                <stop offset="0%" stop-color="#47B9E4" />
+                                <stop offset="45%" stop-color="#199BD1" />
+                                <stop offset="100%" stop-color="#0879B4" />
+
+                            </linearGradient>
+
+                            <!-- Screen Reflection -->
+
+                            <linearGradient id="reflection" x1="0%" y1="0%" x2="0%" y2="100%">
+
+                                <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".35" />
+
+                                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+
+                            </linearGradient>
+
+                            <!-- Ambient Lighting -->
+
+                            <radialGradient id="ambient">
+
+                                <stop offset="0%" stop-color="#FFFFFF" />
+
+                                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+
+                            </radialGradient>
+
+                            <filter id="softShadow" x="-30%" y="-50%" width="160%" height="200%">
+
+                                <feGaussianBlur stdDeviation="4" />
+
+                            </filter>
+
+                        </defs>
+
+                        <!-- Ambient Light -->
+
+                        <ellipse cx="380" cy="165" rx="380" ry="165" fill="url(#ambient)" />
+
+                        <!-- Subtle Light Streaks -->
+
+                        <path d="M0 245 Q350 100 760 220" fill="none" stroke="#FFFFFF" stroke-width="1.5"
+                            opacity=".8" />
+
+                        <path d="M0 255 Q350 120 760 235" fill="none" stroke="#FFFFFF" stroke-width=".8" opacity=".6" />
+
+                        <!-- =========================
+                             DESKTOP MONITOR
+                        ========================== -->
+
+                        <!-- Ground Shadow -->
+
+                        <ellipse cx="280" cy="322" rx="260" ry="10" fill="#7896A9" opacity=".17"
+                            filter="url(#softShadow)" />
+
+                        <!-- Monitor Frame -->
+
+                        <rect x="20" y="18" width="520" height="278" rx="9" fill="url(#silver)" stroke="#AABFCD"
+                            stroke-width="1" />
+
+                        <!-- Screen -->
+
+                        <rect x="29" y="27" width="502" height="254" rx="2" fill="#FFFFFF" />
+
+                        <!-- Application Header -->
+
+                        <rect x="29" y="27" width="502" height="31" fill="url(#portalbar)" />
+
+                        <g font-family="Open Sans, Arial, sans-serif">
+
+                            <text x="43" y="47" font-size="15" fill="#FFFFFF">
+                                PES | Process Owner Portal
+                            </text>
+
+                            <!-- Sidebar -->
+
+                            <rect x="29" y="58" width="106" height="223" fill="#E9EFF3" />
+
+                            <!-- Selected Menu -->
+
+                            <rect x="29" y="66" width="106" height="28" fill="#D7E7F1" />
+
+                            <rect x="29" y="66" width="3" height="28" fill="#008FD3" />
+
+                            <text x="43" y="84" font-size="12" fill="#28658C">
+                                Overview
+                            </text>
+
+                            <text x="43" y="118" font-size="12" fill="#607D90">
+                                Processes
+                            </text>
+
+                            <text x="43" y="152" font-size="12" fill="#607D90">
+                                Steps
+                            </text>
+
+                            <text x="43" y="186" font-size="12" fill="#607D90">
+                                Reports
+                            </text>
+
+                            <!-- Dashboard Heading -->
+
+                            <text x="151" y="83" font-size="19" fill="#34566D">
+                                Process overview
+                            </text>
+
+                            <!-- Dashboard Summary 1 -->
+
+                            <rect x="151" y="100" width="114" height="57" rx="2" fill="#E6F1F7" />
+
+                            <text x="161" y="116" font-size="9" fill="#607D90">
+                                Processes
+                            </text>
+
+                            <text x="161" y="143" font-size="24" fill="#008FD3">
+                                12
+                            </text>
+
+                            <!-- Dashboard Summary 2 -->
+
+                            <rect x="274" y="100" width="114" height="57" rx="2" fill="#E6F1F7" />
+
+                            <text x="284" y="116" font-size="9" fill="#607D90">
+                                In Progress
+                            </text>
+
+                            <text x="284" y="143" font-size="24" fill="#008FD3">
+                                08
+                            </text>
+
+                            <!-- Dashboard Summary 3 -->
+
+                            <rect x="397" y="100" width="114" height="57" rx="2" fill="#E6F1F7" />
+
+                            <text x="407" y="116" font-size="9" fill="#607D90">
+                                Completed
+                            </text>
+
+                            <text x="407" y="143" font-size="24" fill="#008FD3">
+                                04
+                            </text>
+
+                            <!-- Recent Processes -->
+
+                            <text x="151" y="178" font-size="11" font-weight="600" fill="#34566D">
+                                Recent processes
+                            </text>
+
+                            <!-- Table Header -->
+
+                            <rect x="151" y="187" width="360" height="18" fill="#DCE9F1" />
+
+                            <text x="160" y="199" font-size="9" fill="#526F83">
+                                Process Name
+                            </text>
+
+                            <text x="414" y="199" font-size="9" fill="#526F83">
+                                Status
+                            </text>
+
+                            <!-- Table Row 1 -->
+
+                            <rect x="151" y="207" width="360" height="20" fill="#F0F5F8" />
+
+                            <text x="160" y="220" font-size="10" fill="#607D90">
+                                Process 001
+                            </text>
+
+                            <circle cx="419" cy="217" r="3" fill="#008FD3" />
+
+                            <text x="428" y="220" font-size="9" fill="#008FD3">
+                                In Progress
+                            </text>
+
+                            <!-- Table Row 2 -->
+
+                            <rect x="151" y="228" width="360" height="20" fill="#FAFCFD" />
+
+                            <text x="160" y="241" font-size="10" fill="#607D90">
+                                Process 002
+                            </text>
+
+                            <circle cx="419" cy="238" r="3" fill="#55966D" />
+
+                            <text x="428" y="241" font-size="9" fill="#55966D">
+                                Completed
+                            </text>
+
+                            <!-- Table Row 3 -->
+
+                            <rect x="151" y="249" width="360" height="20" fill="#F0F5F8" />
+
+                            <text x="160" y="262" font-size="10" fill="#607D90">
+                                Process 003
+                            </text>
+
+                            <circle cx="419" cy="259" r="3" fill="#B38A23" />
+
+                            <text x="428" y="262" font-size="9" fill="#B38A23">
+                                Pending Review
+                            </text>
+
+                        </g>
+
+                        <!-- Screen Gloss -->
+
+                        <path d="M29 27 H531 V42 L29 150 Z" fill="url(#reflection)" />
+
+                        <!-- Monitor Indicator -->
+
+                        <circle cx="280" cy="289" r="2" fill="#78B3D1" />
+
+                        <!-- Monitor Stand -->
+
+                        <path d="M253 296 H307 L317 318 H243 Z" fill="url(#silver)" />
+
+                        <rect x="205" y="318" width="150" height="7" rx="3.5" fill="url(#silver)" stroke="#B5C6D2"
+                            stroke-width=".5" />
+
+                        <!-- =========================
+                             MOBILE DEVICE
+                        ========================== -->
+
+                        <!-- Mobile Shadow -->
+
+                        <ellipse cx="655" cy="325" rx="75" ry="7" fill="#7896A9" opacity=".17"
+                            filter="url(#softShadow)" />
+
+                        <!-- Mobile Frame -->
+
+                        <rect x="582" y="29" width="146" height="294" rx="21" fill="url(#silver)" stroke="#AABFCD" />
+
+                        <!-- Mobile Screen -->
+
+                        <rect x="589" y="36" width="132" height="280" rx="15" fill="#FFFFFF" />
+
+                        <!-- Earpiece -->
+
+                        <rect x="631" y="44" width="48" height="5" rx="2.5" fill="#B5C6D2" />
+
+                        <g font-family="Open Sans, Arial, sans-serif">
+
+                            <!-- Mobile Branding -->
+
+                            <text x="601" y="80" font-size="24" font-weight="700" fill="#008FD3">
+                                PES
+                            </text>
+
+                            <text x="601" y="101" font-size="9.5" fill="#607D90">
+                                Step Owner Application
+                            </text>
+
+                            <path d="M601 111 H709" stroke="#E0E9EF" />
+
+                            <!-- Assigned Step -->
+
+                            <text x="601" y="132" font-size="13" fill="#34566D">
+                                Assigned step
+                            </text>
+
+                            <!-- Information Field -->
+
+                            <text x="601" y="149" font-size="9" fill="#607D90">
+                                Step information
+                            </text>
+
+                            <rect x="601" y="156" width="108" height="23" rx="2" fill="#EDF3F7" />
+
+                            <text x="608" y="170" font-size="8" fill="#78909F">
+                                Enter details
+                            </text>
+
+                            <!-- Remarks Field -->
+
+                            <text x="601" y="193" font-size="9" fill="#607D90">
+                                Remarks
+                            </text>
+
+                            <rect x="601" y="200" width="108" height="25" rx="2" fill="#EDF3F7" />
+
+                            <!-- Evidence Field -->
+
+                            <text x="601" y="241" font-size="9" fill="#607D90">
+                                Evidence
+                            </text>
+
+                            <rect x="601" y="247" width="108" height="20" rx="2" fill="#EDF3F7" />
+
+                            <text x="655" y="260" font-size="9" text-anchor="middle" fill="#28658C">
+                                + Add attachment
+                            </text>
+
+                            <!-- Submit Button Illustration -->
+
+                            <rect x="601" y="278" width="108" height="24" rx="3" fill="url(#portalbar)" />
+
+                            <text x="655" y="294" font-size="11" text-anchor="middle" fill="#FFFFFF">
+                                Submit
+                            </text>
+
+                        </g>
+
+                        <!-- Mobile Reflection -->
+
+                        <path d="M589 36 H721 V49 L589 115 Z" fill="url(#reflection)" />
+
+                    </svg>
+
+                        <div class="launch-overlay">
+                            <h2>Introducing soon!</h2>
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScgmmDTF9sh7nv4CyYHfOZslGZfvyfp1-_ZEKwSsA-xzIydAg/viewform" class="early-demo-button">
+                                <span>Get Early Demo Now</span>
+                                <span class="launch-audience">For investors and academics</span>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             APPLICATIONS
+        ====================================== -->
+
+        <section class="applications" aria-label="PES application interfaces">
+
+            <div class="applications-inner">
+
+                <!-- Process Owner -->
+
+                <article class="application">
+
+                    <div class="application-icon">
+
+                        <svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+                            <rect x="7" y="7" width="86" height="57" rx="2" fill="currentColor" />
+
+                            <rect x="13" y="13" width="74" height="45" fill="#FFFFFF" />
+
+                            <path d="M42 64 H58 V72 H72 V77 H28 V72 H42 Z" fill="currentColor" />
+
+                        </svg>
+
+                    </div>
+
+                    <h2>Process Owner</h2>
+
+                    <p class="application-type">
+                        Web Application
+                    </p>
+
+                    <p class="application-description">
+                        Process management, configuration
+                        and oversight.
+                    </p>
+
+                </article>
+
+                <!-- Step Owner -->
+
+                <article class="application">
+
+                    <div class="application-icon">
+
+                        <svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+                            <rect x="29" y="2" width="42" height="76" rx="6" fill="currentColor" />
+
+                            <rect x="34" y="11" width="32" height="54" fill="#FFFFFF" />
+
+                            <circle cx="50" cy="71" r="3" fill="#FFFFFF" />
+
+                            <rect x="44" y="6" width="12" height="2" rx="1" fill="#FFFFFF" />
+
+                        </svg>
+
+                    </div>
+
+                    <h2>Step Owner</h2>
+
+                    <p class="application-type">
+                        Mobile Application
+                    </p>
+
+                    <p class="application-description">
+                        Accessible, structured and
+                        on-the-go process execution.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             ACADEMIC PROJECT INFORMATION
+        ====================================== -->
+
+        <section class="academic" aria-labelledby="academic-heading">
+
+            <div class="academic-inner">
+
+                <img src="luc-logo.png" alt="Lincoln University College" class="university-logo" width="465"
+                    height="192">
+
+                <h2 id="academic-heading">
+                    Final Year Project
+                </h2>
+
+                <p class="academic-program">
+                    Advancements in Computer Software Engineering
+                </p>
+
+                <div class="student-information">
+                    <p>
+                        <span style="font-weight: 600;">Name:</span>
+                        Muhammad Ammar Khan
+                    </p>
+
+                    <p>
+                        <span style="font-weight: 600;">ID:</span>
+                        LUC000000111111015732025
+                    </p>
+                </div>
+
+        </section>
+
+        <!-- =====================================
+             CONTACT
+        ====================================== -->
+
+        <section class="contact" id="contact" aria-labelledby="contact-heading">
+
+            <h2 id="contact-heading">
+                Contact to learn more
+            </h2>
+
+            <p class="contact-subtitle">
+                Project information and inquiries
+            </p>
+
+            <div class="contact-details">
+
+                <!-- Email -->
+
+                <a href="mailto:mail@ammarkhan.dev" class="contact-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+
+                        <path d="M3 7 L12 13 L21 7" />
+
+                    </svg>
+
+                    <span>mail@ammarkhan.dev</span>
+
+                </a>
+
+                <!-- Phone -->
+
+                <a href="tel:+923162594114" class="contact-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                        <path d="M22 16.92V20
+                            a2 2 0 0 1-2.18 2
+                            A19.79 19.79 0 0 1 11.19 18.93
+                            A19.5 19.5 0 0 1 5.19 12.93
+                            A19.79 19.79 0 0 1 2.12 4.26
+                            A2 2 0 0 1 4.11 2.08
+                            H7.11
+                            A2 2 0 0 1 9.11 3.8
+                            L9.8 7.05
+                            A2 2 0 0 1 9.25 9.16
+                            L7.98 10.43
+                            A16 16 0 0 0 13.98 16.43
+                            L15.25 15.16
+                            A2 2 0 0 1 17.36 14.61
+                            L20.61 15.3
+                            A2 2 0 0 1 22 16.92Z" />
+
+                    </svg>
+
+                    <span>03162594114</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-inner">
+
+            <div class="footer-top">
+
+                <div class="footer-brand">
+
+                    <a href="#home" class="brand" aria-label="PES Home">
+
+                        PES
+
+                    </a>
+
+                    <p class="footer-brand-description">
+                        Process Execution System
+                    </p>
+
+                </div>
+
+                <div class="footer-academic">
+
+                    <p class="footer-academic-title">
+                        An Academic Software Engineering Project
+                    </p>
+
+                    <p class="footer-university">
+                        Lincoln University College
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <p class="copyright">
+                &copy; 2026 Muhammad Ammar Khan.
+                All rights reserved.
+            </p>
+
+            <p class="legal-notice">
+                Original project materials and website content
+                are protected under applicable copyright laws.
+                University branding remains the property of
+                its respective owner.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+        "use strict";
+
+        /*
+         * PES — Process Execution System
+         * Academic Software Engineering Project
+         * Muhammad Ammar Khan
+         */
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Respect the user's reduced-motion preference.
+
+            const reducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            );
+
+            // Smooth internal navigation.
+
+            document.querySelectorAll('a[href^="#"]')
+                .forEach(function (link) {
+
+                    link.addEventListener("click", function (event) {
+
+                        const targetId = this.getAttribute("href");
+
+                        if (!targetId || targetId === "#") {
+                            return;
+                        }
+
+                        const target = document.getElementById(
+                            targetId.substring(1)
+                        );
+
+                        if (!target) {
+                            return;
+                        }
+
+                        event.preventDefault();
+
+                        target.scrollIntoView({
+                            behavior: reducedMotion.matches
+                                ? "auto"
+                                : "smooth",
+                            block: "start"
+                        });
+
+                        history.replaceState(
+                            null,
+                            "",
+                            targetId
+                        );
+
+                    });
+
+                });
+
+        });
+    </script>
+
+</body>
+
+</html>
